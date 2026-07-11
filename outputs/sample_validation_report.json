@@ -1,0 +1,443 @@
+{
+  "as_of_date": "2026-03-31",
+  "overall_status": "hold",
+  "dataset_scores": [
+    {
+      "dataset": "site_activation",
+      "criticality": "high",
+      "score": 100,
+      "status": "safe",
+      "failed_checks": 0
+    },
+    {
+      "dataset": "enrollment_snapshot",
+      "criticality": "high",
+      "score": 100,
+      "status": "safe",
+      "failed_checks": 0
+    },
+    {
+      "dataset": "billing_review_queue",
+      "criticality": "medium",
+      "score": 100,
+      "status": "safe",
+      "failed_checks": 0
+    },
+    {
+      "dataset": "methodology_registry",
+      "criticality": "medium",
+      "score": 100,
+      "status": "safe",
+      "failed_checks": 0
+    }
+  ],
+  "checks": [
+    {
+      "dataset": "site_activation",
+      "check_name": "required_columns",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "Required columns are present.",
+      "sample_values": []
+    },
+    {
+      "dataset": "site_activation",
+      "check_name": "minimum_row_count",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "Observed 10 rows; expected at least 8.",
+      "sample_values": []
+    },
+    {
+      "dataset": "site_activation",
+      "check_name": "non_null::protocol_id",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "protocol_id should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "site_activation",
+      "check_name": "non_null::site_id",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "site_id should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "site_activation",
+      "check_name": "non_null::department",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "department should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "site_activation",
+      "check_name": "non_null::activation_status",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "activation_status should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "site_activation",
+      "check_name": "non_null::submitted_date",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "submitted_date should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "site_activation",
+      "check_name": "non_null::last_updated",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "last_updated should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "site_activation",
+      "check_name": "duplicate_primary_key",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "Primary key grain should be unique: protocol_id, site_id.",
+      "sample_values": []
+    },
+    {
+      "dataset": "site_activation",
+      "check_name": "accepted_values::activation_status",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "activation_status should use the approved value set.",
+      "sample_values": []
+    },
+    {
+      "dataset": "site_activation",
+      "check_name": "numeric_range::activation_days",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "activation_days should be between 0 and 365.",
+      "sample_values": []
+    },
+    {
+      "dataset": "site_activation",
+      "check_name": "freshness",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "Latest last_updated is 2026-03-29; max age is 14 days.",
+      "sample_values": []
+    },
+    {
+      "dataset": "enrollment_snapshot",
+      "check_name": "required_columns",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "Required columns are present.",
+      "sample_values": []
+    },
+    {
+      "dataset": "enrollment_snapshot",
+      "check_name": "minimum_row_count",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "Observed 10 rows; expected at least 8.",
+      "sample_values": []
+    },
+    {
+      "dataset": "enrollment_snapshot",
+      "check_name": "non_null::protocol_id",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "protocol_id should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "enrollment_snapshot",
+      "check_name": "non_null::department",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "department should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "enrollment_snapshot",
+      "check_name": "non_null::target_enrollment",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "target_enrollment should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "enrollment_snapshot",
+      "check_name": "non_null::enrolled_to_date",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "enrolled_to_date should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "enrollment_snapshot",
+      "check_name": "non_null::snapshot_date",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "snapshot_date should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "enrollment_snapshot",
+      "check_name": "duplicate_primary_key",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "Primary key grain should be unique: protocol_id.",
+      "sample_values": []
+    },
+    {
+      "dataset": "enrollment_snapshot",
+      "check_name": "numeric_range::target_enrollment",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "target_enrollment should be between 1 and 500.",
+      "sample_values": []
+    },
+    {
+      "dataset": "enrollment_snapshot",
+      "check_name": "numeric_range::enrolled_to_date",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "enrolled_to_date should be between 0 and 500.",
+      "sample_values": []
+    },
+    {
+      "dataset": "enrollment_snapshot",
+      "check_name": "numeric_range::screen_failures",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "screen_failures should be between 0 and 200.",
+      "sample_values": []
+    },
+    {
+      "dataset": "enrollment_snapshot",
+      "check_name": "freshness",
+      "status": "pass",
+      "severity": "critical",
+      "failure_count": 0,
+      "message": "Latest snapshot_date is 2026-03-30; max age is 10 days.",
+      "sample_values": []
+    },
+    {
+      "dataset": "billing_review_queue",
+      "check_name": "required_columns",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "Required columns are present.",
+      "sample_values": []
+    },
+    {
+      "dataset": "billing_review_queue",
+      "check_name": "minimum_row_count",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "Observed 7 rows; expected at least 6.",
+      "sample_values": []
+    },
+    {
+      "dataset": "billing_review_queue",
+      "check_name": "non_null::review_id",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "review_id should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "billing_review_queue",
+      "check_name": "non_null::protocol_id",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "protocol_id should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "billing_review_queue",
+      "check_name": "non_null::review_status",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "review_status should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "billing_review_queue",
+      "check_name": "non_null::owner",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "owner should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "billing_review_queue",
+      "check_name": "duplicate_primary_key",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "Primary key grain should be unique: review_id.",
+      "sample_values": []
+    },
+    {
+      "dataset": "billing_review_queue",
+      "check_name": "accepted_values::review_status",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "review_status should use the approved value set.",
+      "sample_values": []
+    },
+    {
+      "dataset": "billing_review_queue",
+      "check_name": "numeric_range::aging_days",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "aging_days should be between 0 and 180.",
+      "sample_values": []
+    },
+    {
+      "dataset": "billing_review_queue",
+      "check_name": "freshness",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "Latest last_touch_date is 2026-03-20; max age is 21 days.",
+      "sample_values": []
+    },
+    {
+      "dataset": "methodology_registry",
+      "check_name": "required_columns",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "Required columns are present.",
+      "sample_values": []
+    },
+    {
+      "dataset": "methodology_registry",
+      "check_name": "minimum_row_count",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "Observed 6 rows; expected at least 6.",
+      "sample_values": []
+    },
+    {
+      "dataset": "methodology_registry",
+      "check_name": "non_null::metric_name",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "metric_name should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "methodology_registry",
+      "check_name": "non_null::definition_owner",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "definition_owner should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "methodology_registry",
+      "check_name": "non_null::calculation_method",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "calculation_method should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "methodology_registry",
+      "check_name": "non_null::last_reviewed",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "last_reviewed should not be blank.",
+      "sample_values": []
+    },
+    {
+      "dataset": "methodology_registry",
+      "check_name": "duplicate_primary_key",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "Primary key grain should be unique: metric_name.",
+      "sample_values": []
+    },
+    {
+      "dataset": "methodology_registry",
+      "check_name": "accepted_values::approved_for_leadership",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "approved_for_leadership should use the approved value set.",
+      "sample_values": []
+    },
+    {
+      "dataset": "methodology_registry",
+      "check_name": "freshness",
+      "status": "pass",
+      "severity": "warning",
+      "failure_count": 0,
+      "message": "Latest last_reviewed is 2026-02-10; max age is 120 days.",
+      "sample_values": []
+    },
+    {
+      "dataset": "reconciliation",
+      "check_name": "enrollment_protocols_exist_in_activation",
+      "status": "pass",
+      "severity": "info",
+      "failure_count": 0,
+      "message": "enrollment_snapshot.protocol_id should reconcile to site_activation.protocol_id.",
+      "sample_values": []
+    },
+    {
+      "dataset": "reconciliation",
+      "check_name": "billing_protocols_exist_in_activation",
+      "status": "fail",
+      "severity": "critical",
+      "failure_count": 1,
+      "message": "billing_review_queue.protocol_id should reconcile to site_activation.protocol_id.",
+      "sample_values": [
+        "CR-1018"
+      ]
+    }
+  ]
+}

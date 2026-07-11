@@ -1,0 +1,51 @@
+# BI Data Quality & Methodology Monitor
+
+Python and SQL-based quality framework for validating analytics datasets before a dashboard refresh. The project focuses on the practical checks analysts usually need before leadership reporting: row counts, null values, duplicate keys, schema drift, accepted values, freshness, reconciliation checks, and methodology consistency.
+
+The repository includes sample clinical operations datasets, a rules configuration file, a command-line runner, generated JSON results, and a stakeholder-friendly markdown summary. It is intentionally small enough to review quickly but structured like something that could be scheduled in Airflow, GitHub Actions, or a BI refresh pipeline.
+
+## What It Checks
+
+- Required columns and schema changes
+- Minimum row counts
+- Null values in critical fields
+- Duplicate primary keys
+- Accepted status and category values
+- Numeric ranges
+- Freshness based on expected refresh cadence
+- Cross-dataset reconciliation rules
+- Methodology registry consistency
+
+## Repository Layout
+
+```text
+config/                    Dataset rules and reconciliation config
+data/sample/               Synthetic datasets and 25+ dataset inventory
+docs/                      Architecture and operating notes
+methodology_monitor/       Validation, scoring, reporting, and CLI code
+outputs/                   Generated JSON and stakeholder QA summary
+prompts/                   Documentation prompt used for analyst notes
+sql/                       Warehouse-side validation checks
+tests/                     Unit tests
+```
+
+## Quick Start
+
+```bash
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+python -m methodology_monitor.cli --config config/checks.json --data-dir data/sample --out-json outputs/sample_validation_report.json --out-md outputs/stakeholder_summary.md
+python -m pytest -q
+```
+
+## Example Output
+
+The monitor writes:
+
+- `outputs/sample_validation_report.json`: machine-readable results for each dataset and check
+- `outputs/stakeholder_summary.md`: concise QA note explaining what passed, what failed, and whether the refresh is safe for leadership review
+
+## Design Notes
+
+This project does not use a heavy data quality dependency on purpose. Many BI teams need a framework that can be dropped next to existing CSV extracts, SQL outputs, or scheduler jobs without standing up a new platform. The rule format is plain JSON and the validation logic uses the Python standard library.

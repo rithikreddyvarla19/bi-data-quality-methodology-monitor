@@ -1,0 +1,29 @@
+dataset_name,domain,refresh_cadence,criticality,primary_consumer
+site_activation,clinical_operations,daily,high,Research operations dashboard
+enrollment_snapshot,clinical_operations,daily,high,Research operations dashboard
+billing_review_queue,revenue_cycle,weekly,medium,Billing exception review
+methodology_registry,analytics_governance,monthly,medium,BI governance review
+contract_milestones,contracts,weekly,high,Activation review
+irb_reviews,regulatory,daily,high,Activation review
+budget_negotiations,budget,weekly,medium,Finance review
+study_visit_volume,clinical_operations,daily,high,Department workload report
+open_data_queries,data_management,daily,medium,Query aging dashboard
+monitoring_visits,clinical_operations,weekly,medium,Study manager review
+adverse_event_log,safety,daily,high,Safety operations
+protocol_deviation_log,quality,weekly,high,Quality committee
+staff_assignments,workforce,weekly,medium,Manager staffing review
+pi_portfolio,faculty_affairs,monthly,medium,Research leadership
+sponsor_invoice_status,revenue_cycle,weekly,medium,Finance review
+payment_reconciliation,revenue_cycle,weekly,high,Finance review
+clinical_trial_registry,regulatory,monthly,high,Compliance review
+enrollment_forecast,clinical_operations,weekly,medium,Portfolio planning
+grant_funding_snapshot,research_finance,monthly,medium,Research finance
+publication_output,research_impact,monthly,low,Research leadership
+data_access_requests,governance,weekly,medium,Data governance
+dashboard_usage_audit,bi_operations,weekly,low,BI platform owner
+refresh_run_log,bi_operations,daily,high,BI platform owner
+semantic_model_inventory,bi_operations,monthly,medium,BI governance review
+kpi_definition_history,analytics_governance,monthly,medium,BI governance review
+user_entitlement_review,security,monthly,high,Security review
+source_system_latency,platform_operations,daily,high,Data engineering
+release_change_log,bi_operations,weekly,medium,BI platform owner

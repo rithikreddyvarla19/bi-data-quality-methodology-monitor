@@ -1,0 +1,7 @@
+metric_name,definition_owner,calculation_method,last_reviewed,approved_for_leadership
+Activation Cycle Time,Research Operations,site_open_date minus activation_submitted,2026-01-15,true
+Enrollment Attainment,Clinical Operations,enrolled_to_date divided by target_enrollment,2026-02-10,true
+Billing Hold Days,Revenue Cycle,current_date minus billing_hold_start_date,2025-11-15,false
+Open Query Count,Data Management,count of unresolved operational queries,2026-01-08,true
+Service Delay Days,Research Operations,site_open_date minus latest completed pre-open milestone,2025-10-20,false
+Department Visit Load,Clinical Operations,sum of scheduled and completed visits in reporting month,2026-02-02,true

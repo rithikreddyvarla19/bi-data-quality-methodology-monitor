@@ -1,0 +1,83 @@
+{
+  "as_of_date": "2026-03-31",
+  "datasets": [
+    {
+      "name": "site_activation",
+      "file": "site_activation.csv",
+      "criticality": "high",
+      "primary_key": ["protocol_id", "site_id"],
+      "required_columns": ["protocol_id", "site_id", "department", "activation_status", "submitted_date", "last_updated", "activation_days"],
+      "min_rows": 8,
+      "non_null": ["protocol_id", "site_id", "department", "activation_status", "submitted_date", "last_updated"],
+      "accepted_values": {
+        "activation_status": ["Active", "Pending", "Delayed", "Closed"]
+      },
+      "numeric_ranges": {
+        "activation_days": {"min": 0, "max": 365}
+      },
+      "freshness": {"date_column": "last_updated", "max_age_days": 14}
+    },
+    {
+      "name": "enrollment_snapshot",
+      "file": "enrollment_snapshot.csv",
+      "criticality": "high",
+      "primary_key": ["protocol_id"],
+      "required_columns": ["protocol_id", "department", "target_enrollment", "enrolled_to_date", "screen_failures", "snapshot_date"],
+      "min_rows": 8,
+      "non_null": ["protocol_id", "department", "target_enrollment", "enrolled_to_date", "snapshot_date"],
+      "numeric_ranges": {
+        "target_enrollment": {"min": 1, "max": 500},
+        "enrolled_to_date": {"min": 0, "max": 500},
+        "screen_failures": {"min": 0, "max": 200}
+      },
+      "freshness": {"date_column": "snapshot_date", "max_age_days": 10}
+    },
+    {
+      "name": "billing_review_queue",
+      "file": "billing_review_queue.csv",
+      "criticality": "medium",
+      "primary_key": ["review_id"],
+      "required_columns": ["review_id", "protocol_id", "department", "review_status", "aging_days", "owner", "last_touch_date"],
+      "min_rows": 6,
+      "non_null": ["review_id", "protocol_id", "review_status", "owner"],
+      "accepted_values": {
+        "review_status": ["Open", "In Review", "Resolved", "Escalated"]
+      },
+      "numeric_ranges": {
+        "aging_days": {"min": 0, "max": 180}
+      },
+      "freshness": {"date_column": "last_touch_date", "max_age_days": 21}
+    },
+    {
+      "name": "methodology_registry",
+      "file": "methodology_registry.csv",
+      "criticality": "medium",
+      "primary_key": ["metric_name"],
+      "required_columns": ["metric_name", "definition_owner", "calculation_method", "last_reviewed", "approved_for_leadership"],
+      "min_rows": 6,
+      "non_null": ["metric_name", "definition_owner", "calculation_method", "last_reviewed"],
+      "accepted_values": {
+        "approved_for_leadership": ["true", "false"]
+      },
+      "freshness": {"date_column": "last_reviewed", "max_age_days": 120}
+    }
+  ],
+  "reconciliation_checks": [
+    {
+      "name": "enrollment_protocols_exist_in_activation",
+      "left_dataset": "enrollment_snapshot",
+      "left_key": "protocol_id",
+      "right_dataset": "site_activation",
+      "right_key": "protocol_id",
+      "max_missing": 0
+    },
+    {
+      "name": "billing_protocols_exist_in_activation",
+      "left_dataset": "billing_review_queue",
+      "left_key": "protocol_id",
+      "right_dataset": "site_activation",
+      "right_key": "protocol_id",
+      "max_missing": 0
+    }
+  ]
+}

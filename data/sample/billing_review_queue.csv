@@ -1,0 +1,8 @@
+review_id,protocol_id,department,review_status,aging_days,owner,last_touch_date
+BR-001,CR-1002,Nephrology,Open,12,Contracts,2026-03-20
+BR-002,CR-1003,Pediatrics,Escalated,26,Budget,2026-03-11
+BR-003,CR-1005,Neurology,Escalated,44,Contracts,2026-03-01
+BR-004,CR-1007,Cardiology,In Review,9,Budget,2026-03-19
+BR-005,CR-1009,Neurology,Open,18,Contracts,2026-03-18
+BR-006,CR-1010,Gastroenterology,Open,33,Regulatory,2026-03-13
+BR-007,CR-1018,Hematology,Open,28,Contracts,2026-03-06

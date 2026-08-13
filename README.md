@@ -1,6 +1,6 @@
 # BI Data Quality & Methodology Monitor
 
-Python and SQL-based quality framework for validating analytics datasets before a dashboard refresh. The project focuses on the practical checks analysts usually need before leadership reporting: row counts, null values, duplicate keys, schema drift, accepted values, freshness, reconciliation checks, and methodology consistency.
+Validates CSV extracts before a dashboard refresh. Rules cover schema, row counts, nulls, key uniqueness, accepted values, numeric ranges, freshness, and cross-file reconciliation.
 
 The repository includes sample clinical operations datasets, a rules configuration file, a command-line runner, generated JSON results, and a stakeholder-friendly markdown summary. It is intentionally small enough to review quickly but structured like something that could be scheduled in Airflow, GitHub Actions, or a BI refresh pipeline.
 
@@ -46,6 +46,10 @@ The monitor writes:
 - `outputs/sample_validation_report.json`: machine-readable results for each dataset and check
 - `outputs/stakeholder_summary.md`: concise QA note explaining what passed, what failed, and whether the refresh is safe for leadership review
 
-## Design Notes
+## Design choices and constraints
 
-This project does not use a heavy data quality dependency on purpose. Many BI teams need a framework that can be dropped next to existing CSV extracts, SQL outputs, or scheduler jobs without standing up a new platform. The rule format is plain JSON and the validation logic uses the Python standard library.
+- The implementation uses the Python standard library so it can run beside existing BI export jobs without a service or framework dependency.
+- Files are loaded fully into memory. Use warehouse-side SQL checks for extracts that do not fit comfortably in process memory.
+- Invalid dates, non-finite numbers, missing files, malformed configuration, and absent reconciliation keys fail explicitly.
+- Scores are deterministic rule penalties, not statistical confidence measures. Critical checks can hold a refresh regardless of aggregate score.
+- Generated reports under `outputs/` are examples; production schedulers should publish immutable, timestamped artifacts.

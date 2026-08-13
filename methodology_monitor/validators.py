@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import csv
+import math
 from dataclasses import asdict, dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 
-@dataclass
+@dataclass(slots=True)
 class CheckResult:
     dataset: str
     check_name: str
@@ -22,6 +23,8 @@ class CheckResult:
 
 
 def load_csv(path: Path) -> list[dict[str, str]]:
+    if not path.is_file():
+        raise FileNotFoundError(f"dataset file does not exist: {path}")
     with path.open("r", newline="", encoding="utf-8") as handle:
         return list(csv.DictReader(handle))
 
@@ -30,14 +33,23 @@ def parse_date(value: str) -> datetime | None:
     value = value.strip()
     if not value:
         return None
-    return datetime.strptime(value, "%Y-%m-%d")
+    return datetime.strptime(value, "%Y-%m-%d").replace(tzinfo=timezone.utc)
 
 
 def severity_for(criticality: str) -> str:
-    return {"high": "critical", "medium": "warning", "low": "info"}.get(criticality, "warning")
+    return {"high": "critical", "medium": "warning", "low": "info"}.get(
+        criticality, "warning"
+    )
 
 
-def result(dataset: str, check_name: str, failures: int, message: str, severity: str, sample_values: list[str] | None = None) -> CheckResult:
+def result(
+    dataset: str,
+    check_name: str,
+    failures: int,
+    message: str,
+    severity: str,
+    sample_values: list[str] | None = None,
+) -> CheckResult:
     return CheckResult(
         dataset=dataset,
         check_name=check_name,
@@ -49,7 +61,9 @@ def result(dataset: str, check_name: str, failures: int, message: str, severity:
     )
 
 
-def evaluate_dataset(dataset_rule: dict[str, Any], data_dir: Path, as_of: datetime) -> tuple[list[dict[str, str]], list[CheckResult]]:
+def evaluate_dataset(
+    dataset_rule: dict[str, Any], data_dir: Path, as_of: datetime
+) -> tuple[list[dict[str, str]], list[CheckResult]]:
     dataset_name = dataset_rule["name"]
     severity = severity_for(dataset_rule.get("criticality", "medium"))
     path = data_dir / dataset_rule["file"]
@@ -64,7 +78,9 @@ def evaluate_dataset(dataset_rule: dict[str, Any], data_dir: Path, as_of: dateti
             dataset_name,
             "required_columns",
             len(missing_columns),
-            "Required columns are present." if not missing_columns else "Missing expected columns.",
+            "Required columns are present."
+            if not missing_columns
+            else "Missing expected columns.",
             severity,
             missing_columns,
         )
@@ -93,7 +109,11 @@ def evaluate_dataset(dataset_rule: dict[str, Any], data_dir: Path, as_of: dateti
                 failures,
                 f"{column} should not be blank.",
                 severity,
-                [str(index + 1) for index, row in enumerate(rows) if not row.get(column, "").strip()][:5],
+                [
+                    str(index + 1)
+                    for index, row in enumerate(rows)
+                    if not row.get(column, "").strip()
+                ][:5],
             )
         )
 
@@ -121,7 +141,9 @@ def evaluate_dataset(dataset_rule: dict[str, Any], data_dir: Path, as_of: dateti
         if column not in columns:
             continue
         accepted_set = set(accepted)
-        bad_values = sorted({row[column] for row in rows if row[column] not in accepted_set})
+        bad_values = sorted(
+            {row[column] for row in rows if row[column] not in accepted_set}
+        )
         failures = sum(row[column] not in accepted_set for row in rows)
         checks.append(
             result(
@@ -143,10 +165,10 @@ def evaluate_dataset(dataset_rule: dict[str, Any], data_dir: Path, as_of: dateti
         for index, row in enumerate(rows, start=1):
             try:
                 value = float(row[column])
-            except ValueError:
+            except (TypeError, ValueError):
                 bad_rows.append(f"row {index}: {row[column]}")
                 continue
-            if value < minimum or value > maximum:
+            if not math.isfinite(value) or value < minimum or value > maximum:
                 bad_rows.append(f"row {index}: {value:g}")
         checks.append(
             result(
@@ -163,16 +185,26 @@ def evaluate_dataset(dataset_rule: dict[str, Any], data_dir: Path, as_of: dateti
     if freshness and freshness["date_column"] in columns:
         date_column = freshness["date_column"]
         max_age_days = int(freshness["max_age_days"])
-        parsed_dates = [parse_date(row[date_column]) for row in rows if row.get(date_column, "").strip()]
+        parsed_dates = []
+        invalid_dates: list[str] = []
+        for index, row in enumerate(rows, start=1):
+            value = row.get(date_column, "").strip()
+            if not value:
+                continue
+            try:
+                parsed_dates.append(parse_date(value))
+            except ValueError:
+                invalid_dates.append(f"row {index}: {value}")
         latest_date = max([value for value in parsed_dates if value], default=None)
         age_days = (as_of - latest_date).days if latest_date else 9999
         checks.append(
             result(
                 dataset_name,
                 "freshness",
-                0 if age_days <= max_age_days else 1,
+                len(invalid_dates) + (0 if age_days <= max_age_days else 1),
                 f"Latest {date_column} is {latest_date.date() if latest_date else 'missing'}; max age is {max_age_days} days.",
                 severity,
+                invalid_dates[:5],
             )
         )
 
@@ -185,14 +217,25 @@ def evaluate_reconciliation(
 ) -> CheckResult:
     left_rows = datasets[rule["left_dataset"]]
     right_rows = datasets[rule["right_dataset"]]
-    right_values = {row[rule["right_key"]] for row in right_rows}
-    missing = sorted({row[rule["left_key"]] for row in left_rows if row[rule["left_key"]] not in right_values})
-    failures = max(0, len(missing) - int(rule.get("max_missing", 0)))
+    left_key = rule["left_key"]
+    right_key = rule["right_key"]
+    malformed = sum(left_key not in row for row in left_rows) + sum(
+        right_key not in row for row in right_rows
+    )
+    right_values = {row[right_key] for row in right_rows if right_key in row}
+    missing = sorted(
+        {
+            row[left_key]
+            for row in left_rows
+            if left_key in row and row[left_key] not in right_values
+        }
+    )
+    failures = malformed + max(0, len(missing) - int(rule.get("max_missing", 0)))
     return result(
         "reconciliation",
         rule["name"],
         failures,
         f"{rule['left_dataset']}.{rule['left_key']} should reconcile to {rule['right_dataset']}.{rule['right_key']}.",
         "critical" if failures else "info",
-        missing[:5],
+        ([f"malformed rows: {malformed}"] if malformed else []) + missing[:5],
     )

@@ -3,15 +3,25 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from methodology_monitor.reporter import build_report, write_json_report, write_markdown_summary
+from methodology_monitor.reporter import (
+    build_report,
+    write_json_report,
+    write_markdown_summary,
+)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run BI data quality and methodology checks.")
+    parser = argparse.ArgumentParser(
+        description="Run BI data quality and methodology checks."
+    )
     parser.add_argument("--config", type=Path, default=Path("config/checks.json"))
     parser.add_argument("--data-dir", type=Path, default=Path("data/sample"))
-    parser.add_argument("--out-json", type=Path, default=Path("outputs/sample_validation_report.json"))
-    parser.add_argument("--out-md", type=Path, default=Path("outputs/stakeholder_summary.md"))
+    parser.add_argument(
+        "--out-json", type=Path, default=Path("outputs/sample_validation_report.json")
+    )
+    parser.add_argument(
+        "--out-md", type=Path, default=Path("outputs/stakeholder_summary.md")
+    )
     args = parser.parse_args()
 
     report = build_report(args.config, args.data_dir)
